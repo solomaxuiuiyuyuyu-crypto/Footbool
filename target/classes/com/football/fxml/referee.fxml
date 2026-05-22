@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:id="rootPane"
+           fx:controller="com.football.controller.RefereeController"
+           prefWidth="1280" prefHeight="820">
+  <BorderPane>
+
+    <!-- ═══════════ SIDEBAR ═══════════ -->
+    <left>
+      <VBox styleClass="sidebar" spacing="0">
+        <VBox alignment="CENTER" style="-fx-padding:28 16 16 16;-fx-border-color:transparent transparent #E2E8F0 transparent;-fx-border-width:0 0 1 0;">
+          <Label styleClass="sidebar-logo" text="⚖️"/>
+          <Label styleClass="sidebar-app-name" text="Football Manager"/>
+          <Label styleClass="sidebar-tagline" text="Главный судья"/>
+        </VBox>
+        <VBox spacing="2" style="-fx-padding:12 0 0 0;">
+          <Label styleClass="nav-section-label" text="МАТЧИ"/>
+          <Button fx:id="btnMatches"   text="📅  Матчи &amp; Планирование" styleClass="nav-btn,nav-active" maxWidth="Infinity" onAction="#onNavMatches"/>
+          <Label styleClass="nav-section-label" text="ЛИГА"><VBox.margin><Insets top="8"/></VBox.margin></Label>
+          <Button fx:id="btnTeams"     text="🛡  Команды"        styleClass="nav-btn" maxWidth="Infinity" onAction="#onNavTeams"/>
+          <Button fx:id="btnPlayers"   text="⭐  Все игроки"     styleClass="nav-btn" maxWidth="Infinity" onAction="#onNavPlayers"/>
+          <Button fx:id="btnStandings" text="📊  Таблица лиги"   styleClass="nav-btn" maxWidth="Infinity" onAction="#onNavStandings"/>
+          <Button fx:id="btnStats"     text="📈  Статистика команды" styleClass="nav-btn" maxWidth="Infinity" onAction="#onNavStats"/>
+          <Label styleClass="nav-section-label" text="АККАУНТ"><VBox.margin><Insets top="8"/></VBox.margin></Label>
+          <Button fx:id="btnProfile"   text="👤  Профиль"        styleClass="nav-btn" maxWidth="Infinity" onAction="#onNavProfile"/>
+        </VBox>
+        <Region VBox.vgrow="ALWAYS"/>
+        <VBox style="-fx-padding:12 16 16 16;" spacing="6">
+          <Button text="🔄  Обновить" styleClass="btn-refresh" maxWidth="Infinity" onAction="#onRefresh"/>
+          <Button text="⏻  Выйти"    styleClass="btn-logout"  maxWidth="Infinity" onAction="#onLogout"/>
+        </VBox>
+      </VBox>
+    </left>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <center>
+      <VBox>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="12">
+          <Label styleClass="page-title" text="Панель главного судьи"/>
+          <Region HBox.hgrow="ALWAYS"/>
+          <Label fx:id="userLabel" styleClass="user-label"/>
+        </HBox>
+
+        <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="content-scroll" hbarPolicy="NEVER">
+          <VBox styleClass="content-inner" spacing="20">
+
+            <!-- ══════════════════════════════════════════════
+                 МАТЧИ И ПЛАНИРОВАНИЕ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secMatches" spacing="14" visible="true" managed="true">
+              <Label styleClass="section-title" text="📅  Матчи лиги"/>
+              <Label styleClass="section-desc"
+                     text="Главный судья планирует матчи, фиксирует результаты и отменяет встречи."/>
+
+              <!-- Запланировать матч -->
+              <VBox styleClass="form-card" spacing="12">
+                <Label styleClass="subsection-title" text="➕ Запланировать новый матч"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                  <TextField fx:id="tfMLid"   promptText="Лига (ID или название) *" prefWidth="160"  minHeight="34"/>
+                  <TextField fx:id="tfMHome"  promptText="Хозяева (ID или название) *" prefWidth="160"  minHeight="34"/>
+                  <TextField fx:id="tfMAway"  promptText="Гости (ID или название) *" prefWidth="160"  minHeight="34"/>
+                  <TextField fx:id="tfMDate"  promptText="Дата: 21.09.25 18:00" prefWidth="160" minHeight="34"/>
+                  <TextField fx:id="tfMVenue" promptText="Стадион"     prefWidth="130" minHeight="34"/>
+                  <Button text="+ Запланировать" styleClass="btn-sm,btn-success" onAction="#onAddMatch"/>
+                  <Label fx:id="lblMMsg" styleClass="msg-label"/>
+                </HBox>
+              </VBox>
+
+              <!-- Зафиксировать результат -->
+              <VBox styleClass="form-card" spacing="12"
+                    style="-fx-background-color:#F0FFF4;-fx-border-color:#C6F6D5;">
+                <Label styleClass="subsection-title" text="⚖️ Зафиксировать финальный счёт"/>
+                <Label styleClass="section-desc"
+                       text="Нажмите «Зафиксировать результат» на карточке матча, затем введите счёт и нажмите Подтвердить."/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                  <TextField fx:id="tfMHG" promptText="Голы хозяев" prefWidth="130" minHeight="34"/>
+                  <TextField fx:id="tfMAG" promptText="Голы гостей" prefWidth="130" minHeight="34"/>
+                  <Button text="✓ Подтвердить счёт" styleClass="btn-sm,btn-success" onAction="#onFinishMatch"/>
+                  <Label fx:id="lblScoreMsg" styleClass="msg-label"/>
+                </HBox>
+              </VBox>
+
+              <FlowPane fx:id="matchesPane" styleClass="flow-pane-wrap" hgap="14" vgap="14"/>
+            </VBox>
+
+            <!-- ══════════════════════════════════════════════
+                 КОМАНДЫ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secTeams" spacing="14" visible="false" managed="false">
+              <HBox alignment="CENTER_LEFT">
+                <Label styleClass="section-title" text="🛡  Команды лиги" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblTeamsMsg" styleClass="msg-label"/>
+              </HBox>
+              <Label styleClass="section-desc" text="Нажмите «Статистика» для просмотра подробной статистики команды."/>
+              <FlowPane fx:id="teamsPane" styleClass="flow-pane-wrap" hgap="14" vgap="14"/>
+            </VBox>
+
+            <!-- ══════════════════════════════════════════════
+                 ВСЕ ИГРОКИ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secPlayers" spacing="14" visible="false" managed="false">
+              <Label styleClass="section-title" text="⭐  Все игроки"/>
+              <TableView fx:id="playersTable" prefHeight="480" VBox.vgrow="ALWAYS">
+                <columns>
+                  <TableColumn fx:id="tcPId"     text="ID"      prefWidth="50"/>
+                  <TableColumn fx:id="tcPTeam"   text="Команда" prefWidth="70"/>
+                  <TableColumn fx:id="tcPFirst"  text="Имя"     prefWidth="120"/>
+                  <TableColumn fx:id="tcPLast"   text="Фамилия" prefWidth="130"/>
+                  <TableColumn fx:id="tcPPos"    text="Позиция" prefWidth="110"/>
+                  <TableColumn fx:id="tcPJersey" text="№"       prefWidth="50"/>
+                  <TableColumn fx:id="tcPNat"    text="Нац."    prefWidth="100"/>
+                  <TableColumn fx:id="tcPType"   text="Тип"     prefWidth="90"/>
+                </columns>
+                <placeholder><Label text="Загрузка…"/></placeholder>
+              </TableView>
+            </VBox>
+
+            <!-- ══════════════════════════════════════════════
+                 ТАБЛИЦА ЛИГИ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secStandings" spacing="14" visible="false" managed="false">
+              <Label styleClass="section-title" text="📊  Таблица лиги"/>
+              <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tfStandingsLid" promptText="Название или ID лиги" prefWidth="200" minHeight="36"/>
+                <Button text="Загрузить" styleClass="btn-sm" onAction="#onLoadStandings"/>
+                <Label fx:id="lblStandingsMsg" styleClass="msg-label"/>
+              </HBox>
+              <TableView fx:id="standingsTable" prefHeight="380">
+                <columns>
+                  <TableColumn fx:id="tcSPos"  text="#"       prefWidth="40"/>
+                  <TableColumn fx:id="tcSTeam" text="Команда" prefWidth="200"/>
+                  <TableColumn fx:id="tcSMP"   text="И"       prefWidth="40"/>
+                  <TableColumn fx:id="tcSW"    text="В"       prefWidth="40"/>
+                  <TableColumn fx:id="tcSD"    text="Н"       prefWidth="40"/>
+                  <TableColumn fx:id="tcSL"    text="П"       prefWidth="40"/>
+                  <TableColumn fx:id="tcSGF"   text="ГЗ"      prefWidth="50"/>
+                  <TableColumn fx:id="tcSGA"   text="ГП"      prefWidth="50"/>
+                  <TableColumn fx:id="tcSGD"   text="РМ"      prefWidth="50"/>
+                  <TableColumn fx:id="tcSPts"  text="Очки"    prefWidth="60"/>
+                </columns>
+                <placeholder><Label text="Введите ID лиги и нажмите Загрузить"/></placeholder>
+              </TableView>
+            </VBox>
+
+            <!-- ══════════════════════════════════════════════
+                 СТАТИСТИКА КОМАНДЫ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secStats" spacing="14" visible="false" managed="false">
+              <Label styleClass="section-title" text="📈  Статистика команды"/>
+              <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="tfStatsTeamId" promptText="Название или ID команды" prefWidth="220" minHeight="36"/>
+                <Button text="Загрузить" styleClass="btn-sm" onAction="#onLoadTeamStats"/>
+                <Label fx:id="lblStatsMsg" styleClass="msg-label"/>
+              </HBox>
+              <VBox fx:id="statsContent" spacing="14"/>
+            </VBox>
+
+            <!-- ══════════════════════════════════════════════
+                 ПРОФИЛЬ
+            ══════════════════════════════════════════════ -->
+            <VBox fx:id="secProfile" spacing="0" visible="false" managed="false" alignment="CENTER">
+              <VBox styleClass="profile-card" alignment="CENTER" spacing="14">
+                <Label styleClass="profile-avatar" text="⚖️" alignment="CENTER"/>
+                <Label fx:id="profileName"      styleClass="profile-name"       text="" alignment="CENTER"/>
+                <Label fx:id="profileEmail"     styleClass="profile-email"      text="" alignment="CENTER"/>
+                <Label fx:id="profileRoleBadge" styleClass="profile-role-badge" text="⚖️  Главный судья"/>
+                <Region prefHeight="4"/>
+                <VBox style="-fx-background-color:#F7FAFC;-fx-background-radius:10;-fx-padding:14 18 14 18;" spacing="10" maxWidth="400">
+                  <Label styleClass="profile-section-title" text="✏  Личные данные"/>
+                  <VBox spacing="6"><Label styleClass="form-field-label" text="Полное имя"/>
+                    <TextField fx:id="tfFullName" promptText="Иван Иванов" minHeight="36"/></VBox>
+                  <VBox spacing="6"><Label styleClass="form-field-label" text="Телефон"/>
+                    <TextField fx:id="tfPhone" promptText="+7 (999) 000-00-00" minHeight="36"/></VBox>
+                  <HBox spacing="8">
+                    <Button text="💾 Сохранить" styleClass="btn-sm,btn-success" onAction="#onSaveProfile"/>
+                    <Label fx:id="lblProfileMsg" styleClass="msg-label"/>
+                  </HBox>
+                </VBox>
+                <VBox style="-fx-background-color:#F7FAFC;-fx-background-radius:10;-fx-padding:14 18 14 18;" spacing="10" maxWidth="400">
+                  <Label styleClass="profile-section-title" text="📧  Изменить Email"/>
+                  <TextField fx:id="tfNewEmail" promptText="Новый email" minHeight="36"/>
+                  <HBox spacing="8">
+                    <Button text="Изменить email" styleClass="btn-sm" onAction="#onChangeEmail"/>
+                    <Label fx:id="lblEmailMsg" styleClass="msg-label"/>
+                  </HBox>
+                </VBox>
+                <VBox style="-fx-background-color:#F7FAFC;-fx-background-radius:10;-fx-padding:14 18 14 18;" spacing="10" maxWidth="400">
+                  <Label styleClass="profile-section-title" text="🔒  Изменить пароль"/>
+                  <PasswordField fx:id="pfNewPass"     promptText="Новый пароль"    minHeight="36"/>
+                  <PasswordField fx:id="pfConfirmPass" promptText="Повторите пароль" minHeight="36"/>
+                  <HBox spacing="8">
+                    <Button text="Сменить пароль" styleClass="btn-sm" onAction="#onChangePassword"/>
+                    <Label fx:id="lblPassMsg" styleClass="msg-label"/>
+                  </HBox>
+                </VBox>
+              </VBox>
+            </VBox>
+
+          </VBox>
+        </ScrollPane>
+      </VBox>
+    </center>
+  </BorderPane>
+</StackPane>

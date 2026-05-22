@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Карточка матча — используется в FlowPane -->
+
+<VBox fx:id="card" onMouseClicked="#onCardClick" prefHeight="127.0" prefWidth="369.0" spacing="10" styleClass="match-card" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.football.controller.card.MatchCardController">
+
+    <!-- Верхняя строка: статус + лига -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label fx:id="lblStatus" styleClass="badge,badge-scheduled" text="🕐 Запланирован" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="lblLeague" styleClass="card-subtitle" text="Лига" />
+    </HBox>
+
+    <!-- Команды -->
+    <Label fx:id="lblTeams" styleClass="card-team" text="Команда А — Команда Б" wrapText="true" />
+
+    <!-- Счёт -->
+    <Label fx:id="lblScore" alignment="CENTER" maxWidth="Infinity" styleClass="card-score" text="VS" />
+
+    <!-- Дата + стадион -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label fx:id="lblDate" styleClass="card-date" text="📅 —" />
+        <Label fx:id="lblVenue" styleClass="card-date" text="" />
+    </HBox>
+
+    <!-- ID (мелко) -->
+    <Label fx:id="lblId" styleClass="card-id" text="" />
+
+</VBox>

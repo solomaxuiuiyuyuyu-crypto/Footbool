@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.football.controller.RegisterController"
+           styleClass="auth-root"
+           prefWidth="480" prefHeight="680">
+  <VBox styleClass="auth-card" maxWidth="380" alignment="CENTER" spacing="0">
+    <Label styleClass="auth-logo" text="⚽" alignment="CENTER"/>
+    <Label styleClass="auth-title" text="Регистрация" alignment="CENTER">
+      <VBox.margin><Insets top="4"/></VBox.margin>
+    </Label>
+    <Label styleClass="auth-subtitle" text="Создайте новый аккаунт" alignment="CENTER">
+      <VBox.margin><Insets top="4" bottom="24"/></VBox.margin>
+    </Label>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Полное имя (необязательно)"/>
+      <TextField fx:id="nameField" promptText="Иван Иванов (опционально)" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="14"/></VBox.margin>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Email"/>
+      <TextField fx:id="emailField" promptText="your@email.com" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="14"/></VBox.margin>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Пароль"/>
+      <PasswordField fx:id="passField" promptText="Минимум 6 символов" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="14"/></VBox.margin>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Повторите пароль"/>
+      <PasswordField fx:id="confirmField" promptText="••••••••" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="24"/></VBox.margin>
+
+    <VBox spacing="10" maxWidth="320" minWidth="320">
+      <Button fx:id="regBtn" text="Зарегистрироваться" styleClass="btn-primary"
+              maxWidth="Infinity" minHeight="44"
+              onAction="#onRegister"/>
+      <Button text="← Назад к входу" styleClass="btn-secondary"
+              maxWidth="Infinity" minHeight="40"
+              onAction="#onBack"/>
+    </VBox>
+
+    <Label fx:id="msgLabel" text="" wrapText="true" maxWidth="320" alignment="CENTER">
+      <VBox.margin><Insets top="14"/></VBox.margin>
+    </Label>
+  </VBox>
+</StackPane>

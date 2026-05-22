@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.football.controller.LoginController"
+           styleClass="auth-root"
+           prefWidth="480" prefHeight="600">
+  <VBox styleClass="auth-card" maxWidth="380" alignment="CENTER" spacing="0">
+    <Label styleClass="auth-logo" text="⚽" alignment="CENTER"/>
+    <VBox.margin><Insets bottom="4"/></VBox.margin>
+    <Label styleClass="auth-title" text="Football Manager" alignment="CENTER"/>
+    <Label styleClass="auth-subtitle" text="Войдите в свой аккаунт" alignment="CENTER">
+      <VBox.margin><Insets top="4" bottom="28"/></VBox.margin>
+    </Label>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Email"/>
+      <TextField fx:id="emailField" promptText="your@email.com" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="16"/></VBox.margin>
+
+    <VBox spacing="6" maxWidth="320" minWidth="320">
+      <Label styleClass="auth-label" text="Пароль"/>
+      <PasswordField fx:id="passField" promptText="••••••••" minHeight="42"/>
+    </VBox>
+    <VBox.margin><Insets bottom="24"/></VBox.margin>
+
+    <VBox spacing="10" maxWidth="320" minWidth="320">
+      <Button fx:id="loginBtn" text="Войти" styleClass="btn-primary"
+              maxWidth="Infinity" minHeight="44"
+              onAction="#onLogin"/>
+      <Button text="Создать аккаунт" styleClass="btn-secondary"
+              maxWidth="Infinity" minHeight="40"
+              onAction="#onGoRegister"/>
+    </VBox>
+
+    <Label fx:id="msgLabel" text="" wrapText="true" maxWidth="320" alignment="CENTER">
+      <VBox.margin><Insets top="14"/></VBox.margin>
+    </Label>
+  </VBox>
+</StackPane>

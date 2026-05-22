@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- Карточка команды — используется в FlowPane -->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.football.controller.card.TeamCardController"
+      fx:id="card"
+      styleClass="team-card"
+      prefWidth="240"
+      spacing="6"
+      alignment="CENTER"
+      onMouseClicked="#onCardClick">
+
+    <Label styleClass="team-avatar" text="⚽"/>
+
+    <Label fx:id="lblName"    styleClass="team-name"     text="Команда"  wrapText="true" maxWidth="210" alignment="CENTER"/>
+    <Label fx:id="lblCity"    styleClass="card-subtitle" text="📍 Город" alignment="CENTER"/>
+    <Label fx:id="lblStadium" styleClass="card-subtitle" text="🏟 Стадион" alignment="CENTER"/>
+
+    <!-- Кол-во игроков -->
+    <HBox alignment="CENTER" spacing="10" style="-fx-padding:8 0 0 0;">
+        <VBox alignment="CENTER" styleClass="stat-box" minWidth="70">
+            <Label fx:id="lblPlayers" styleClass="stat-num" text="—"/>
+            <Label styleClass="stat-label" text="👥 Игроки"/>
+        </VBox>
+    </HBox>
+
+</VBox>

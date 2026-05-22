@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!--
+  Модальное окно детальной информации о матче.
+-->
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.football.controller.modal.MatchDetailController"
+           fx:id="overlay"
+           styleClass="modal-overlay"
+           alignment="CENTER"
+           onMouseClicked="#onOverlayClick">
+
+    <VBox styleClass="modal-box" prefWidth="640" maxWidth="640" alignment="TOP_CENTER">
+
+        <!-- ── HEADER ── -->
+        <HBox styleClass="modal-header" alignment="CENTER_LEFT" spacing="12">
+            <Label fx:id="lblHeaderTitle" styleClass="modal-header-title" text="Матч"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="modal-close-btn" text="✕" onAction="#onClose"/>
+        </HBox>
+
+        <!-- ── BODY ── -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background-color:transparent;-fx-background:transparent;"
+                    maxHeight="580" VBox.vgrow="ALWAYS">
+            <VBox styleClass="modal-body" spacing="18">
+
+                <!-- Счёт + статус -->
+                <VBox alignment="CENTER" spacing="6" styleClass="detail-section">
+                    <Label fx:id="lblStatus" styleClass="badge,badge-scheduled" text="Запланирован"/>
+                    <Label fx:id="lblScore"  styleClass="card-score"            text="VS"/>
+                    <HBox alignment="CENTER" spacing="30">
+                        <Label fx:id="lblHomeTeam" styleClass="card-team" text="Хозяева"/>
+                        <Label styleClass="card-subtitle" text="vs"/>
+                        <Label fx:id="lblAwayTeam" styleClass="card-team" text="Гости"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Детали матча -->
+                <VBox styleClass="detail-section" spacing="8">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label styleClass="detail-label" text="📅 Дата"      minWidth="140"/>
+                        <Label fx:id="lblDate"  styleClass="detail-value"   text="—"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label styleClass="detail-label" text="🏟 Стадион"   minWidth="140"/>
+                        <Label fx:id="lblVenue" styleClass="detail-value"   text="—"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label styleClass="detail-label" text="👥 Зрители"   minWidth="140"/>
+                        <Label fx:id="lblAttendance" styleClass="detail-value" text="—"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label styleClass="detail-label" text="🏆 Лига"      minWidth="140"/>
+                        <Label fx:id="lblLeague" styleClass="detail-value"  text="—"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Составы команд -->
+                <HBox spacing="14" alignment="TOP_LEFT">
+
+                    <!-- Хозяева -->
+                    <VBox fx:id="homeRosterBox" styleClass="detail-section" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblHomeRosterTitle" styleClass="subsection-title" text="⚽ Хозяева"/>
+                        <!-- Игроки добавляются программно -->
+                    </VBox>
+
+                    <!-- Гости -->
+                    <VBox fx:id="awayRosterBox" styleClass="detail-section" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblAwayRosterTitle" styleClass="subsection-title" text="⚽ Гости"/>
+                        <!-- Игроки добавляются программно -->
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+</StackPane>
