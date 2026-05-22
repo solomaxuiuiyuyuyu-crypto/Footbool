@@ -20,6 +20,8 @@ public final class Json {
         return "\"" + esc(key) + "\":" + (val == null || val.isBlank() ? "null" : val);
     }
 
+
+
     public static String bool(String key, boolean val) {
         return "\"" + esc(key) + "\":" + val;
     }

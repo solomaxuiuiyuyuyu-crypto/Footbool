@@ -9,3 +9,8 @@ public final class SupabaseConfig {
 
     private SupabaseConfig() {}
 }
+
+
+
+
+
