@@ -50,10 +50,14 @@ public abstract class BaseDao {
 
 
 
+
+
         }
         if (res.statusCode() != 200) throw new Exception(res.body());
         return res.body();
     }
+
+
 
     protected String POST(String table, String body) throws Exception {
         var req = base(rest(table))
