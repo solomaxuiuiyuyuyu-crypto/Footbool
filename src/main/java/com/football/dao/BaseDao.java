@@ -48,6 +48,8 @@ public abstract class BaseDao {
 
 
 
+
+
         }
         if (res.statusCode() != 200) throw new Exception(res.body());
         return res.body();
