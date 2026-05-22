@@ -45,6 +45,9 @@ public abstract class BaseDao {
             if (refreshed) {
                 res = HTTP.send(base(rest(table, q)).GET().build(), HttpResponse.BodyHandlers.ofString());
             }
+
+
+
         }
         if (res.statusCode() != 200) throw new Exception(res.body());
         return res.body();
